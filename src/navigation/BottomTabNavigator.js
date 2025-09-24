@@ -1,12 +1,42 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { Image, Text } from 'react-native';
+import { Image, Text, Animated } from 'react-native';
 import HomeScreen from '../components/HomeScreen';
 import CartScreen from '../components/CartScreen';
 import CategoriesScreen from '../components/CategoriesScreen';
 import WishlistScreen from '../components/WishlistScreen';
+import UserScreen from '../components/UserScreen';
 
 const Tab = createBottomTabNavigator();
+
+// Custom animated icon component
+const AnimatedIcon = ({ source, focused, color, size = 22 }) => {
+  const scaleValue = React.useRef(new Animated.Value(1)).current;
+
+  React.useEffect(() => {
+    Animated.spring(scaleValue, {
+      toValue: focused ? 1.2 : 1,
+      useNativeDriver: true,
+      tension: 100,
+      friction: 8,
+    }).start();
+  }, [focused, scaleValue]);
+
+  return (
+    <Animated.View style={{ transform: [{ scale: scaleValue }] }}>
+      <Image
+        source={source}
+        style={{
+          width: size,
+          height: size,
+          tintColor: color,
+          opacity: focused ? 1 : 0.7,
+        }}
+        resizeMode="contain"
+      />
+    </Animated.View>
+  );
+};
 
 const BottomTabNavigator = () => {
   return (
@@ -39,15 +69,11 @@ const BottomTabNavigator = () => {
         component={HomeScreen}
         options={{
           tabBarIcon: ({ focused, color, size }) => (
-            <Image
+            <AnimatedIcon
               source={require('../assests/home.png')}
-              style={{
-                width: 22,
-                height: 22,
-                tintColor: color,
-                opacity: focused ? 1 : 0.7,
-              }}
-              resizeMode="contain"
+              focused={focused}
+              color={color}
+              size={22}
             />
           ),
         }}
@@ -57,15 +83,11 @@ const BottomTabNavigator = () => {
         component={CartScreen}
         options={{
           tabBarIcon: ({ focused, color, size }) => (
-            <Image
+            <AnimatedIcon
               source={require('../assests/Cart.png')}
-              style={{
-                width: 22,
-                height: 22,
-                tintColor: color,
-                opacity: focused ? 1 : 0.7,
-              }}
-              resizeMode="contain"
+              focused={focused}
+              color={color}
+              size={22}
             />
           ),
         }}
@@ -75,15 +97,11 @@ const BottomTabNavigator = () => {
         component={CategoriesScreen}
         options={{
           tabBarIcon: ({ focused, color, size }) => (
-            <Image
+            <AnimatedIcon
               source={require('../assests/categories.png')}
-              style={{
-                width: 32,
-                height: 32,
-                tintColor: color,
-                opacity: focused ? 1 : 0.7,
-              }}
-              resizeMode="contain"
+              focused={focused}
+              color={color}
+              size={32}
             />
           ),
         }}
@@ -93,15 +111,25 @@ const BottomTabNavigator = () => {
         component={WishlistScreen}
         options={{
           tabBarIcon: ({ focused, color, size }) => (
-            <Image
+            <AnimatedIcon
               source={require('../assests/heart.png')}
-              style={{
-                width: 22,
-                height: 22,
-                tintColor: color,
-                opacity: focused ? 1 : 0.7,
-              }}
-              resizeMode="contain"
+              focused={focused}
+              color={color}
+              size={22}
+            />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="User"
+        component={UserScreen}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <AnimatedIcon
+              source={require('../assests/user.png')}
+              focused={focused}
+              color={color}
+              size={22}
             />
           ),
         }}

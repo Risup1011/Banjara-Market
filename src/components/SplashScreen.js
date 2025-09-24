@@ -32,10 +32,7 @@ const SplashScreen = ({ onNavigate }) => {
         style={styles.splashImage}
         resizeMode="cover"
       />
-      <View style={styles.textOverlay}>
-        <Text style={styles.appTitle}>Old Banjara Market</Text>
-        <Text style={styles.appSubtitle}>Vintage Treasures & Antiques</Text>
-      </View>
+     
     </View>
   );
 };

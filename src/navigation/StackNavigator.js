@@ -2,6 +2,7 @@ import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import BottomTabNavigator from './BottomTabNavigator';
 import CategoryProductsScreen from '../components/CategoryProductsScreen';
+import OrdersScreen from '../components/OrdersScreen';
 
 const Stack = createStackNavigator();
 
@@ -16,6 +17,13 @@ const StackNavigator = () => {
       <Stack.Screen 
         name="CategoryProducts" 
         component={CategoryProductsScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen 
+        name="Orders" 
+        component={OrdersScreen}
         options={{
           headerShown: false,
         }}
